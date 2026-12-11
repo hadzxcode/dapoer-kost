@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
-
 :root {
     color-scheme: light;
     --ink: #0d0a08;
@@ -20,6 +18,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--text); font-family: "Inter", sans-serif; line-height: 1.55; }
 button, input, textarea { font-family: inherit; }
 img { display: block; max-width: 100%; }
+picture { display: contents; }
 h1, h2, h3 { margin: 0; font-family: "Poppins", sans-serif; line-height: 1.15; }
 p { margin: 0 0 12px; }
 ul, ol { margin: 0; padding: 0; list-style: none; }

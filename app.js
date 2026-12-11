@@ -22,8 +22,32 @@ const MENU = [
     { id: 5, nama: "Pepes Telur Sembilang", harga: 13000, kategori: "pepes",  foto: "img/pepes-sembilang.jpg",  habis: false, unggulan: false, deskripsi: "Pepes telur sembilang, gurih legit untuk lauk nasi." },
     { id: 6, nama: "Telur Lele Goreng",     harga: 12000, kategori: "goreng", foto: "img/lele-goreng.jpg",      habis: false, unggulan: false, deskripsi: "Telur lele digoreng, garing di luar dan gurih di dalam." },
     { id: 7, nama: "Blanak Ngendog Goreng", harga: 15000, kategori: "goreng", foto: "img/blanak-goreng.jpg",    habis: false, unggulan: false, deskripsi: "Blanak ngendog goreng, renyah dan cocok dengan sambal." },
-    { id: 8, nama: "Pepes Telur Ranjungan",      harga: 10000, kategori: "botok",  foto: "./assets/img/telur-ranjungan.jpg", habis: false, unggulan: false, deskripsi: "Botok telur asin, gurih asin dengan aroma daun." },
+    { id: 8, nama: "Pepes Telur Ranjungan",      harga: 10000, kategori: "botok",  foto: "./assets/img/telur-rajungan.jpg", habis: false, unggulan: false, deskripsi: "Botok telur asin, gurih asin dengan aroma daun." },
 ];
+
+// Foto menu yang sudah punya versi ringan (AVIF/WebP + JPG cadangan) di assets/img/hd/.
+// Tambahkan nama file tanpa ekstensi di sini setelah fotonya dioptimalkan.
+const FOTO_HD = new Set(["telur-cumi", "telur-demang", "telur-kakap", "telur-rajungan"]);
+
+// Susun <picture> responsif: browser pilih AVIF/WebP paling kecil yang cocok,
+// JPG tetap tersedia untuk browser lama.
+function fotoMenu(m, sizes, lazy) {
+    const alt = aman(m.nama);
+    const nama = m.foto.split("/").pop().replace(/\.[^.]+$/, "");
+    const muat = lazy ? ' loading="lazy"' : "";
+
+    if (!FOTO_HD.has(nama)) {
+        return `<img src="${m.foto}" alt="${alt}"${muat} decoding="async">`;
+    }
+
+    const base = "./assets/img/hd/" + nama;
+    return `<picture>
+        <source type="image/avif" srcset="${base}-480.avif 480w, ${base}-640.avif 640w, ${base}-960.avif 960w" sizes="${sizes}">
+        <source type="image/webp" srcset="${base}-480.webp 480w, ${base}-640.webp 640w, ${base}-960.webp 960w" sizes="${sizes}">
+        <img src="${base}-960.jpg" srcset="${base}-480.jpg 480w, ${base}-640.jpg 640w, ${base}-960.jpg 960w" sizes="${sizes}"
+            alt="${alt}" width="960" height="720"${muat} decoding="async">
+    </picture>`;
+}
 
 const IKON_KERANJANG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.6 12h11.2L21 7H6"></path></svg>';
 
@@ -126,7 +150,7 @@ function renderMenu() {
             <article class="kartu-menu ${m.habis ? "habis" : ""}">
                 <div class="kartu-foto">
                     ${m.habis ? '<span class="label-habis">Habis</span>' : ""}
-                    <img src="${m.foto}" alt="${aman(m.nama)}" loading="lazy">
+                    ${fotoMenu(m, "(min-width: 1101px) 200px, (min-width: 641px) 33vw, 50vw", true)}
                 </div>
                 <h3>${aman(m.nama)}</h3>
                 <div class="kartu-bawah">
@@ -162,8 +186,11 @@ document.getElementById("combo-nama").textContent = unggulan.nama;
 document.getElementById("combo-desk").textContent = unggulan.deskripsi;
 document.getElementById("combo-harga").textContent = rupiah(unggulan.harga);
 sembunyikanFotoRusak(document.querySelector(".combo-foto"));
-document.getElementById("combo-foto").alt = unggulan.nama;
-document.getElementById("combo-foto").src = unggulan.foto;
+document.querySelector(".combo-foto").innerHTML = fotoMenu(
+    unggulan,
+    "(min-width: 961px) 400px, (min-width: 641px) 480px, 90vw",
+    true
+);
 comboTombol.disabled = unggulan.habis;
 comboTombol.addEventListener("click", function () { tambah(unggulan.id); });
 
