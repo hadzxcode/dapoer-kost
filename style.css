@@ -17,7 +17,9 @@
     --sudut: 6px;
 }
 
-/* kartu menu memakai tema krem agar kontras dengan latar gelap halaman */
+/* tema krem untuk bagian yang perlu jeda visual dan kontras lebih tinggi */
+.terang,
+.bagian-krem,
 .kartu-menu {
     color-scheme: light;
     --teks: #1a1a1a;
@@ -25,6 +27,7 @@
     --judul: #3b1e00;
     --latar: #fffcf2;
     --kartu: #fcf4e8;
+    --kartu-2: #f1e5d1;
     --coklat: #753b00;
     --coklat-tua: #3b1e00;
     --garis: #ead9bd;
