@@ -306,16 +306,22 @@ function susunPesan() {
     const baris = Object.keys(keranjang).map(function (id, i) {
         const m = cariMenu(Number(id));
         const jumlah = keranjang[id];
-        return (i + 1) + ". " + m.nama + " x" + jumlah
-            + " @" + rupiah(m.harga) + " = " + rupiah(m.harga * jumlah);
+        return (i + 1) + ". " + m.nama + "\n"
+            + "   " + jumlah + " x " + rupiah(m.harga)
+            + " = " + rupiah(m.harga * jumlah);
     });
 
-    let teks = "Halo Dapoer Kost, saya mau pesan:\n\n" + baris.join("\n");
-    teks += "\n\nTotal: " + rupiah(totalHarga());
-    teks += "\n\nNama: " + inputNama.value.trim();
-    teks += "\nNo. WA: " + inputNomor.value.trim();
+    let teks = "🍽️ *PESANAN DAPOER KOST*\n\n";
+    teks += "Halo Dapoer Kost, saya ingin memesan:\n\n";
+    teks += "*DETAIL PESANAN*\n" + baris.join("\n\n");
+    teks += "\n\n━━━━━━━━━━━━━━━━━━";
+    teks += "\n*TOTAL PESANAN: " + rupiah(totalHarga()) + "*";
+    teks += "\n\n*DATA PEMESAN*";
+    teks += "\nNama: " + inputNama.value.trim();
+    teks += "\nNomor WhatsApp: " + inputNomor.value.trim();
     if (inputJam.value) teks += "\nJam ambil/antar: " + inputJam.value;
     if (inputCatatan.value.trim()) teks += "\nCatatan/alamat: " + inputCatatan.value.trim();
+    teks += "\n\nMohon dikonfirmasi ketersediaan dan detail pengirimannya. Terima kasih 🙏";
     return teks;
 }
 

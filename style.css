@@ -17,8 +17,7 @@
     --sudut: 6px;
 }
 
-/* bagian bertema terang (Cerita Kami), seperti bagian krem di referensi */
-.terang,
+/* kartu menu memakai tema krem agar kontras dengan latar gelap halaman */
 .kartu-menu {
     color-scheme: light;
     --teks: #1a1a1a;
