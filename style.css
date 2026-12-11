@@ -130,7 +130,7 @@ section {
 
 .links a {
     font-size: 0.92rem;
-    font-weight: 600;
+    font-weight: 400;
     color: var(--teks);
     text-decoration: none;
 }
