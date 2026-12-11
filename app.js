@@ -29,13 +29,12 @@ const IKON_KERANJANG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="no
 
 // keranjang disimpan sebagai { idMenu: jumlah }
 let keranjang = {};
-let kategoriAktif = "semua";
+let tampilSemua = false;
 
 
 // ---------- ELEMEN ----------
 const menuGrid = document.getElementById("menu-grid");
-const menuKosong = document.getElementById("menu-kosong");
-const tabMenu = document.getElementById("tab-menu");
+const btnSemua = document.getElementById("btn-semua");
 const panel = document.getElementById("keranjang");
 const overlay = document.getElementById("overlay");
 const btnKeranjang = document.getElementById("btn-keranjang");
@@ -119,27 +118,22 @@ function klikTambah(wadah) {
 
 // ---------- MENU ----------
 function renderMenu() {
-    const tampil = MENU.filter(function (m) {
-        return kategoriAktif === "semua" || m.kategori === kategoriAktif;
-    });
-
-    menuKosong.hidden = tampil.length > 0;
+    // 6 kartu sebaris seperti desain, sisanya lewat "Lihat semua menu"
+    const tampil = tampilSemua ? MENU : MENU.slice(0, 6);
 
     menuGrid.innerHTML = tampil.map(function (m) {
         return `
-            <article class="kartu-menu ${m.unggulan ? "unggulan" : ""} ${m.habis ? "habis" : ""}">
+            <article class="kartu-menu ${m.habis ? "habis" : ""}">
                 <div class="kartu-foto">
-                    ${m.unggulan ? '<span class="label-pilihan">Pilihan</span>' : ""}
                     ${m.habis ? '<span class="label-habis">Habis</span>' : ""}
                     <img src="${m.foto}" alt="${aman(m.nama)}" loading="lazy">
                 </div>
                 <h3>${aman(m.nama)}</h3>
-                <p class="kartu-desk">${aman(m.deskripsi)}</p>
                 <div class="kartu-bawah">
                     <p class="harga">${rupiah(m.harga)}</p>
                     <button class="btn-tambah" type="button" data-id="${m.id}"
                         aria-label="${m.habis ? aman(m.nama) + " habis" : "Tambah " + aman(m.nama) + " ke keranjang"}"
-                        ${m.habis ? "disabled" : ""}>${IKON_KERANJANG}<span>${m.habis ? "Habis" : "Tambah"}</span></button>
+                        ${m.habis ? "disabled" : ""}><span>${m.habis ? "Habis" : "Tambah"}</span>${IKON_KERANJANG}</button>
                 </div>
             </article>
         `;
@@ -154,20 +148,24 @@ function renderMenu() {
 sembunyikanFotoRusak(menuGrid);
 klikTambah(menuGrid);
 
-function setKategori(kategori) {
-    kategoriAktif = kategori;
-    tabMenu.querySelectorAll(".tab").forEach(function (t) {
-        const aktif = t.dataset.kategori === kategoriAktif;
-        t.classList.toggle("aktif", aktif);
-        t.setAttribute("aria-pressed", aktif);
-    });
+btnSemua.addEventListener("click", function () {
+    tampilSemua = !tampilSemua;
+    btnSemua.setAttribute("aria-expanded", tampilSemua);
+    btnSemua.textContent = tampilSemua ? "Tampilkan lebih sedikit" : "Lihat semua menu \u2192";
     renderMenu();
-}
-
-tabMenu.addEventListener("click", function (e) {
-    const tab = e.target.closest(".tab");
-    if (tab) setKategori(tab.dataset.kategori);
 });
+
+// banner spesial mengikuti menu bertanda unggulan, jadi harga cukup diubah di MENU
+const unggulan = MENU.find(function (m) { return m.unggulan; }) || MENU[0];
+const comboTombol = document.getElementById("combo-tombol");
+document.getElementById("combo-nama").textContent = unggulan.nama;
+document.getElementById("combo-desk").textContent = unggulan.deskripsi;
+document.getElementById("combo-harga").textContent = rupiah(unggulan.harga);
+sembunyikanFotoRusak(document.querySelector(".combo-foto"));
+document.getElementById("combo-foto").alt = unggulan.nama;
+document.getElementById("combo-foto").src = unggulan.foto;
+comboTombol.disabled = unggulan.habis;
+comboTombol.addEventListener("click", function () { tambah(unggulan.id); });
 
 
 // ---------- KERANJANG ----------
@@ -389,7 +387,7 @@ function pantau(el, urutan) {
 }
 
 document.querySelectorAll(
-    ".banner-kartu, .kepala-bagian, .bagian > .wadah > .judul-bagian, .fakta li, .about-grid > *, .langkah, .lokasi-grid > *, details, .footer-grid, .cta .wadah"
+    ".keunggulan ul, .combo, .about-grid > *, .langkah, .lokasi-grid > *, details"
 ).forEach(function (el) {
     const urutan = Array.prototype.indexOf.call(el.parentNode.children, el);
     pantau(el, Math.min(urutan, 4));
