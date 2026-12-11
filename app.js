@@ -15,14 +15,14 @@
 const NOMOR_WA = "6285700388545";
 
 const MENU = [
-    { id: 1, nama: "Pepes Telur Cumi",      harga: 10000, kategori: "pepes",  foto: "img/pepes-cumi.jpg",       habis: false, unggulan: true,  deskripsi: "Pepes telur cumi berbumbu rempah, gurih dan harum daun." },
-    { id: 2, nama: "Pepes Telur Demang",    harga: 10000, kategori: "pepes",  foto: "img/pepes-demang.jpg",     habis: false, unggulan: false, deskripsi: "Pepes telur demang, bumbunya meresap sampai ke dalam." },
-    { id: 3, nama: "Pepes Telur Kakap",     harga: 12000, kategori: "pepes",  foto: "img/pepes-kakap.jpg",      habis: false, unggulan: false, deskripsi: "Pepes telur kakap, lembut dengan bumbu rempah yang pas." },
+    { id: 1, nama: "Pepes Telur Cumi",      harga: 10000, kategori: "pepes",  foto: "./assets/img/telur-cumi.jpg",       habis: false, unggulan: true,  deskripsi: "Pepes telur cumi berbumbu rempah, gurih dan harum daun." },
+    { id: 2, nama: "Pepes Telur Demang",    harga: 10000, kategori: "pepes",  foto: "./assets/img/telur-demang.jpg",     habis: false, unggulan: false, deskripsi: "Pepes telur demang, bumbunya meresap sampai ke dalam." },
+    { id: 3, nama: "Pepes Telur Kakap",     harga: 12000, kategori: "pepes",  foto: "./assets/img/telur-kakap.jpg",      habis: false, unggulan: false, deskripsi: "Pepes telur kakap, lembut dengan bumbu rempah yang pas." },
     { id: 4, nama: "Pepes Telur Manyung",   harga: 15000, kategori: "pepes",  foto: "img/pepes-manyung.jpg",    habis: false, unggulan: false, deskripsi: "Pepes telur manyung, porsi puas dengan rasa yang pekat." },
     { id: 5, nama: "Pepes Telur Sembilang", harga: 13000, kategori: "pepes",  foto: "img/pepes-sembilang.jpg",  habis: false, unggulan: false, deskripsi: "Pepes telur sembilang, gurih legit untuk lauk nasi." },
     { id: 6, nama: "Telur Lele Goreng",     harga: 12000, kategori: "goreng", foto: "img/lele-goreng.jpg",      habis: false, unggulan: false, deskripsi: "Telur lele digoreng, garing di luar dan gurih di dalam." },
     { id: 7, nama: "Blanak Ngendog Goreng", harga: 15000, kategori: "goreng", foto: "img/blanak-goreng.jpg",    habis: false, unggulan: false, deskripsi: "Blanak ngendog goreng, renyah dan cocok dengan sambal." },
-    { id: 8, nama: "Botok Telur Asin",      harga: 10000, kategori: "botok",  foto: "img/botok-telur-asin.jpg", habis: false, unggulan: false, deskripsi: "Botok telur asin, gurih asin dengan aroma daun." },
+    { id: 8, nama: "Pepes Telur Ranjungan",      harga: 10000, kategori: "botok",  foto: "./assets/img/telur-ranjungan.jpg", habis: false, unggulan: false, deskripsi: "Botok telur asin, gurih asin dengan aroma daun." },
 ];
 
 const IKON_KERANJANG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.6 12h11.2L21 7H6"></path></svg>';
