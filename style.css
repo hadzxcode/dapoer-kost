@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Lobster+Two:ital,wght@1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap');
 
 
 :root {
@@ -15,11 +15,11 @@
     --coklat-tua: #2b2118;
     --garis: #3a2f23;
     --sudut: 6px;
-    --skrip: "Lobster Two", cursive;
 }
 
 /* bagian bertema terang (Cerita Kami), seperti bagian krem di referensi */
-.terang {
+.terang,
+.kartu-menu {
     color-scheme: light;
     --teks: #1a1a1a;
     --redup: #5c4a35;
@@ -43,10 +43,16 @@ html{
 
 body {
     margin: 0;
-    font-family: system-ui, sans-serif;
+    font-family: "Sora", sans-serif;
     background: var(--latar);
     color: var(--teks);
     line-height: 1.6;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
 }
 
 img {
@@ -55,7 +61,6 @@ img {
 }
 
 h1, h2, h3 {
-    font-family: "Sora", sans-serif;
     line-height: 1.2;
     margin: 0;
     color: var(--judul);
@@ -115,7 +120,6 @@ section {
     font-weight: 800;
     color: var(--teks);
     text-decoration: none;
-    font-family: "Sora", sans-serif;
 }
 
 .brand span {
@@ -265,9 +269,7 @@ h2 span,
 
 .skrip {
     margin-bottom: 4px;
-    font-family: var(--skrip);
     font-size: 1.3rem;
-    font-style: italic;
     font-weight: 700;
     color: var(--coklat);
 }
@@ -368,9 +370,7 @@ h2 span,
     z-index: 2;
     margin: 0;
     color: var(--aksen);
-    font-family: var(--skrip);
     font-size: clamp(1.6rem, 3vw, 2.4rem);
-    font-style: italic;
     font-weight: 700;
     line-height: 1.1;
     transform: rotate(-6deg);
@@ -525,9 +525,8 @@ h2 span,
     inset: 0;
     display: grid;
     place-items: center;
-    color: var(--aksen);
+    color: var(--coklat);
     font-size: 0.75rem;
-    opacity: 0.6;
 }
 
 .kartu-foto img {
@@ -589,7 +588,7 @@ h2 span,
     margin: 0;
     font-size: 1.05rem;
     font-weight: 800;
-    color: var(--aksen);
+    color: var(--coklat);
 }
 
 .btn-tambah {
@@ -600,8 +599,8 @@ h2 span,
     padding: 0 14px;
     border: 0;
     border-radius: var(--sudut);
-    background: var(--aksen);
-    color: var(--di-aksen);
+    background: var(--coklat-tua);
+    color: var(--aksen);
     font: inherit;
     font-size: 0.82rem;
     font-weight: 700;
@@ -658,7 +657,6 @@ h2 span,
 }
 
 .banner-judul {
-    font-family: "Sora", sans-serif;
     font-size: clamp(1.5rem, 3vw, 2.2rem);
     font-weight: 800;
     line-height: 1.1;
@@ -833,7 +831,6 @@ h2 span,
     border-radius: 50%;
     background: var(--aksen);
     color: var(--di-aksen);
-    font-family: "Sora", sans-serif;
     font-weight: 800;
 }
 
