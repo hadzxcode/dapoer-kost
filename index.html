@@ -15,24 +15,17 @@
 
             <nav id="links" class="links">
                 <a href="#home">Home</a>
+                <a href="#guide">Cara Pesan</a>
                 <a href="#menu">Menu</a>
                 <a href="#about">About</a>
-                <a href="#guide">Cara Pesan</a>
                 <a href="#lokasi">Lokasi</a>
                 <a href="#faq">FAQ</a>
             </nav>
 
             <div class="aksi">
-                <label class="cari">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <path d="M20 20l-3.5-3.5"></path>
-                    </svg>
-                    <input id="cari" type="search" placeholder="Cari menu" aria-label="Cari menu" autocomplete="off">
-                </label>
-
-                <button id="btn-keranjang" class="btn-ikon" type="button" aria-label="Buka keranjang">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
+                <button id="btn-keranjang" class="btn-keranjang" type="button" aria-label="Buka keranjang">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.6 12h11.2L21 7H6"></path></svg>
+                    <span>Keranjang</span>
                     <span id="jumlah-keranjang" class="badge">0</span>
                 </button>
                 <a href="#menu" class="tombol tombol-kecil nav-pesan">Pesan Sekarang</a>
@@ -80,6 +73,31 @@
             </div>
         </section>
 
+        <!-- CARA PESAN -->
+        <section id="guide" class="bagian bagian-krem panduan">
+            <div class="wadah">
+                <h2 class="judul-bagian">Cara Pesan, <span>Cuma 3 Langkah</span></h2>
+
+                <div class="langkah-grid">
+                    <div class="langkah">
+                        <span class="nomor">1</span>
+                        <h3>Masukkan ke keranjang</h3>
+                        <p>Pilih menu favoritmu lalu tekan tombol bergambar keranjang di kartu menu. Jumlahnya bisa diatur nanti.</p>
+                    </div>
+                    <div class="langkah">
+                        <span class="nomor">2</span>
+                        <h3>Isi identitas</h3>
+                        <p>Tekan tombol Keranjang di bagian atas, tulis nama, nomor WhatsApp, dan jam ambil atau antar yang kamu mau. Kalau minta diantar, tulis alamat di catatan.</p>
+                    </div>
+                    <div class="langkah">
+                        <span class="nomor">3</span>
+                        <h3>Kirim pesanan</h3>
+                        <p>Tekan Pesan via WhatsApp, lalu tekan Kirim di aplikasi WhatsApp untuk menyelesaikan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- MENU -->
         <section id="menu" class="bagian">
             <div class="wadah">
@@ -109,7 +127,7 @@
                 </div>
 
                 <div id="menu-grid" class="menu-grid"></div>
-                <p id="menu-kosong" class="kosong" hidden>Menu yang dicari tidak ditemukan.</p>
+                <p id="menu-kosong" class="kosong" hidden>Belum ada menu di kategori ini.</p>
             </div>
         </section>
 
@@ -121,10 +139,10 @@
                     <span class="banner-teks">Depan Dinas Kebudayaan dan Pariwisata Kudus, Jl. Gor Wergu Wetan.</span>
                     <span class="tombol">Lihat Lokasi</span>
                 </a>
-                <a href="#menu" class="banner-kartu banner-pepes" data-filter="pepes">
-                    <span class="banner-judul">Aneka<br><span>Pepes Telur</span></span>
-                    <span class="banner-teks">Pepes telur ikan berbumbu rempah, dibungkus rapi.</span>
-                    <span class="tombol">Lihat Menu</span>
+                <a href="#menu" class="banner-kartu banner-antar">
+                    <span class="banner-judul">Pesan Dulu,<br><span>Tinggal Ambil</span></span>
+                    <span class="banner-teks">Tentukan jam ambil, atau minta diantar ke alamatmu. Ongkos kirim dikonfirmasi lewat WhatsApp.</span>
+                    <span class="tombol">Mulai Pesan</span>
                 </a>
             </div>
         </section>
@@ -154,31 +172,6 @@
                     <p>Dapoer Kost berjualan pepes telur ikan dengan cita rasa rumahan. Kami biasa mangkal di satu titik di Kudus dan sesekali berkeliling. Semua menu dibungkus rapi, siap dibawa pulang.</p>
                     <div class="hero-tombol">
                         <a href="#menu" class="tombol">Lihat Menu</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CARA PESAN -->
-        <section id="guide" class="bagian bagian-krem">
-            <div class="wadah">
-                <h2 class="judul-bagian">Cara <span>Pesan</span></h2>
-
-                <div class="langkah-grid">
-                    <div class="langkah">
-                        <span class="nomor">1</span>
-                        <h3>Masukkan ke keranjang</h3>
-                        <p>Pilih menu favoritmu lalu tekan tombol tambah di kartu menu. Jumlahnya bisa diatur nanti.</p>
-                    </div>
-                    <div class="langkah">
-                        <span class="nomor">2</span>
-                        <h3>Isi identitas</h3>
-                        <p>Buka keranjang, tulis nama, nomor WhatsApp, dan jam ambil atau antar yang kamu mau. Kalau minta diantar, tulis alamat di catatan.</p>
-                    </div>
-                    <div class="langkah">
-                        <span class="nomor">3</span>
-                        <h3>Kirim pesanan</h3>
-                        <p>Tekan Pesan via WhatsApp, lalu tekan Kirim di aplikasi WhatsApp untuk menyelesaikan.</p>
                     </div>
                 </div>
             </div>

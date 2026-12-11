@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Lobster+Two:ital,wght@1,700&display=swap');
 
 
@@ -15,6 +14,7 @@
     --coklat: #f0bc54;    /* nama lama, sekarang sama dengan aksen di tema gelap */
     --coklat-tua: #2b2118;
     --garis: #3a2f23;
+    --sudut: 6px;
     --skrip: "Lobster Two", cursive;
 }
 
@@ -145,29 +145,20 @@ section {
     gap: 6px;
 }
 
-.cari {
+.btn-keranjang {
     display: flex;
     align-items: center;
-    gap: 6px;
-    height: 36px;
+    gap: 8px;
+    height: 40px;
     padding: 0 12px;
-    border-radius: 999px;
-    background: var(--kartu);
-    color: var(--aksen);
-}
-
-.cari:focus-within {
-    outline: 3px solid var(--coklat);
-}
-
-.cari input {
-    width: 120px;
-    border: 0;
-    outline: none;
+    border: 1px solid var(--aksen);
+    border-radius: var(--sudut);
     background: transparent;
-    color: var(--teks);
+    color: var(--aksen);
     font: inherit;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 .btn-ikon {
@@ -177,7 +168,7 @@ section {
     width: 40px;
     height: 40px;
     border: 0;
-    border-radius: 10px;
+    border-radius: var(--sudut);
     background: transparent;
     color: var(--teks);
     font-size: 1.5rem;
@@ -189,9 +180,6 @@ section {
 }
 
 .badge {
-    position: absolute;
-    top: 2px;
-    right: 0;
     min-width: 18px;
     height: 18px;
     padding: 0 5px;
@@ -288,7 +276,7 @@ h2 span,
     display: inline-block;
     padding: 13px 26px;
     border: 2px solid var(--aksen);
-    border-radius: 10px;
+    border-radius: var(--sudut);
     background: var(--aksen);
     color: var(--di-aksen);
     font: inherit;
@@ -513,7 +501,7 @@ h2 span,
     flex-direction: column;
     padding: 14px;
     border: 1px solid var(--garis);
-    border-radius: 16px;
+    border-radius: var(--sudut);
     background: var(--kartu);
 }
 
@@ -525,7 +513,7 @@ h2 span,
     position: relative;
     margin-bottom: 14px;
     aspect-ratio: 4 / 3;
-    border-radius: 12px;
+    border-radius: var(--sudut);
     background: linear-gradient(135deg, var(--garis), var(--kartu));
     overflow: hidden;
 }
@@ -611,7 +599,7 @@ h2 span,
     height: 36px;
     padding: 0 14px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--sudut);
     background: var(--aksen);
     color: var(--di-aksen);
     font: inherit;
@@ -652,7 +640,7 @@ h2 span,
     min-height: 280px;
     padding: 36px;
     border: 1px solid var(--garis);
-    border-radius: 20px;
+    border-radius: var(--sudut);
     color: #fff;
     text-decoration: none;
     overflow: hidden;
@@ -661,16 +649,12 @@ h2 span,
 .banner-besar {
     background:
         linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5)),
-        url("img/lapak.jpg") center 55% / cover,
+        url("assets/img/lapak.jpg") center 55% / cover,
         var(--kartu);
 }
 
-/* kalau foto banner belum ada, warna di bawahnya yang tampil */
-.banner-pepes {
-    background:
-        linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.2)),
-        url("img/banner-pepes.jpg") center / cover,
-        #3b2a0a;
+.banner-antar {
+    background: linear-gradient(to right, #0b0804, #33230a);
 }
 
 .banner-judul {
@@ -754,7 +738,7 @@ h2 span,
     aspect-ratio: 4 / 3;
     object-fit: cover;
     object-position: center 60%;
-    border-radius: 20px;
+    border-radius: var(--sudut);
 }
 
 .about-teks h2 {
@@ -834,7 +818,9 @@ h2 span,
 
 .langkah {
     padding: 24px;
-    border-radius: 16px;
+    border-radius: var(--sudut);
+    border: 1px solid var(--garis);
+    border-top: 4px solid var(--aksen);
     background: var(--latar);
 }
 
@@ -874,7 +860,7 @@ h2 span,
     width: 100%;
     height: 340px;
     border: 0;
-    border-radius: 20px;
+    border-radius: var(--sudut);
 }
 
 /* ---------- FAQ ---------- */
@@ -883,7 +869,7 @@ details {
     margin-bottom: 10px;
     padding: 14px 18px;
     border: 1px solid var(--garis);
-    border-radius: 12px;
+    border-radius: var(--sudut);
     background: var(--latar);
 }
 
@@ -1056,7 +1042,7 @@ details p {
     width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--garis);
-    border-radius: 10px;
+    border-radius: var(--sudut);
     background: var(--kartu);
     font: inherit;
 }
@@ -1077,7 +1063,7 @@ details p {
 .pengingat {
     margin-top: 14px;
     padding: 12px;
-    border-radius: 12px;
+    border-radius: var(--sudut);
     background: var(--kartu);
     font-size: 0.9rem;
 }
@@ -1108,10 +1094,6 @@ details p {
 /* ---------- RESPONSIF ---------- */
 
 @media (max-width: 1000px) {
-    .cari {
-        display: none;
-    }
-
     .menu-grid {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -1162,6 +1144,22 @@ details p {
 
     .btn-hamburger {
         display: flex;
+    }
+
+    .aksi {
+        margin-left: auto;
+        gap: 12px;
+    }
+
+    .langkah {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 14px;
+        padding: 16px;
+    }
+
+    .nomor {
+        grid-row: span 2;
     }
 
     /* menu turun halus: disembunyikan lewat opacity dan visibility, bukan display */
@@ -1254,6 +1252,26 @@ details p {
     }
 }
 
+@media (max-width: 360px) {
+    .brand {
+        font-size: 1.2rem;
+    }
+
+    .navbar-in {
+        gap: 8px;
+        padding: 0 12px;
+    }
+
+    .aksi {
+        gap: 4px;
+    }
+
+    .btn-keranjang {
+        gap: 5px;
+        padding: 0 8px;
+    }
+}
+
 /* ---------- ANIMASI ---------- */
 /* Hanya transform dan opacity supaya ringan di ponsel lama. Gerakannya kecil dan pelan
    supaya nyaman untuk semua usia. Semua mati otomatis kalau pengguna meminta gerak dikurangi. */
@@ -1331,7 +1349,8 @@ details p {
 .tombol,
 .btn-tambah,
 .tab,
-.btn-ikon {
+.btn-ikon,
+.btn-keranjang {
     transition: transform 0.15s, filter 0.2s, background-color 0.2s, border-color 0.2s;
 }
 

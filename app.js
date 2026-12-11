@@ -25,19 +25,17 @@ const MENU = [
     { id: 8, nama: "Botok Telur Asin",      harga: 10000, kategori: "botok",  foto: "img/botok-telur-asin.jpg", habis: false, unggulan: false, deskripsi: "Botok telur asin, gurih asin dengan aroma daun." },
 ];
 
-const IKON_KERANJANG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>';
+const IKON_KERANJANG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle><path d="M2 3h3l2.6 12h11.2L21 7H6"></path></svg>';
 
 // keranjang disimpan sebagai { idMenu: jumlah }
 let keranjang = {};
 let kategoriAktif = "semua";
-let kataKunci = "";
 
 
 // ---------- ELEMEN ----------
 const menuGrid = document.getElementById("menu-grid");
 const menuKosong = document.getElementById("menu-kosong");
 const tabMenu = document.getElementById("tab-menu");
-const cari = document.getElementById("cari");
 const panel = document.getElementById("keranjang");
 const overlay = document.getElementById("overlay");
 const btnKeranjang = document.getElementById("btn-keranjang");
@@ -122,9 +120,7 @@ function klikTambah(wadah) {
 // ---------- MENU ----------
 function renderMenu() {
     const tampil = MENU.filter(function (m) {
-        const cocokKategori = kategoriAktif === "semua" || m.kategori === kategoriAktif;
-        const cocokCari = m.nama.toLowerCase().includes(kataKunci);
-        return cocokKategori && cocokCari;
+        return kategoriAktif === "semua" || m.kategori === kategoriAktif;
     });
 
     menuKosong.hidden = tampil.length > 0;
@@ -158,42 +154,19 @@ function renderMenu() {
 sembunyikanFotoRusak(menuGrid);
 klikTambah(menuGrid);
 
-// dipakai tab dan kartu banner, sekalian mengosongkan kolom cari
-function tandaiTab() {
+function setKategori(kategori) {
+    kategoriAktif = kategori;
     tabMenu.querySelectorAll(".tab").forEach(function (t) {
         const aktif = t.dataset.kategori === kategoriAktif;
         t.classList.toggle("aktif", aktif);
         t.setAttribute("aria-pressed", aktif);
     });
-}
-
-function setKategori(kategori) {
-    kategoriAktif = kategori;
-    kataKunci = "";
-    cari.value = "";
-    tandaiTab();
     renderMenu();
 }
 
 tabMenu.addEventListener("click", function (e) {
     const tab = e.target.closest(".tab");
     if (tab) setKategori(tab.dataset.kategori);
-});
-
-document.querySelectorAll("[data-filter]").forEach(function (a) {
-    a.addEventListener("click", function () { setKategori(a.dataset.filter); });
-});
-
-cari.addEventListener("input", function () {
-    kataKunci = cari.value.trim().toLowerCase();
-    // pencarian selalu menyisir semua kategori
-    kategoriAktif = "semua";
-    tandaiTab();
-    renderMenu();
-    // geser ke katalog saat mulai mengetik supaya hasilnya terlihat
-    if (kataKunci.length === 1) {
-        document.getElementById("menu").scrollIntoView({ behavior: kurangiGerak ? "auto" : "smooth" });
-    }
 });
 
 
@@ -416,9 +389,10 @@ document.querySelectorAll(
     pantau(el, Math.min(urutan, 4));
 });
 
-// bayangan navbar menebal saat halaman digulir
+// saat digulir: bayangan navbar menebal dan menu mobile menutup
 window.addEventListener("scroll", function () {
     navbar.classList.toggle("bergulir", window.scrollY > 10);
+    tutupNavigasi();
 }, { passive: true });
 
 
