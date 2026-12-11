@@ -126,8 +126,8 @@ section { scroll-margin-top: 80px; }
 .combo-teks em { color: var(--gold); font-style: normal; }
 .combo-teks h2 { color: var(--gold); font-size: 1.7rem; font-weight: 900; text-transform: uppercase; }
 .combo-teks strong { display: block; margin: 4px 0 10px; color: var(--gold); font: 800 1.4rem "Poppins", sans-serif; }
-.combo-foto { position: relative; min-height: 160px; }
-.combo-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+.combo-foto { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 160px; }
+.combo-foto img { max-width: 100%; max-height: 340px; border-radius: 10px; }
 .combo-info { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .combo-info li { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px dashed #8a7a66; border-radius: 8px; font-size: 0.74rem; }
 .combo-info svg { flex: none; color: var(--gold); }
