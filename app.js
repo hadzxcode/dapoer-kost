@@ -19,9 +19,11 @@ const MENU = [
     { id: 2, nama: "Pepes Telur Demang",    harga: 10000, kategori: "pepes",  foto: "./assets/img/telur-demang.jpg",     habis: false, unggulan: false, deskripsi: "Pepes telur demang, bumbunya meresap sampai ke dalam." },
     { id: 3, nama: "Pepes Telur Kakap",     harga: 12000, kategori: "pepes",  foto: "./assets/img/telur-kakap.jpg",      habis: false, unggulan: false, deskripsi: "Pepes telur kakap, lembut dengan bumbu rempah yang pas." },
     { id: 4, nama: "Pepes Telur Manyung",   harga: 15000, kategori: "pepes",  foto: "./assets/img/telur-kakap.jpg",    habis: false, unggulan: false, deskripsi: "Pepes telur manyung, porsi puas dengan rasa yang pekat." },
-    { id: 6, nama: "Pepes Telur Lele",     harga: 15000, kategori: "goreng", foto: "./assets/img/telur-kakap.jpg",      habis: false, unggulan: false, deskripsi: "Telur lele digoreng, garing di luar dan gurih di dalam." },
+    { id: 6, nama: "Pepes Telur Lele",     harga: 10000, kategori: "pepes", foto: "./assets/img/telur-kakap.jpg",      habis: false, unggulan: false, deskripsi: "Pepes Telur Lele, garing di luar dan gurih di dalam." },
     { id: 7, nama: "Blanak Ngendog Goreng", harga: 15000, kategori: "goreng", foto: "./assets/img/telur-kakap.jpg",    habis: false, unggulan: false, deskripsi: "Blanak ngendog goreng, renyah dan cocok dengan sambal." },
-    { id: 8, nama: "Pepes Telur Ranjungan",      harga: 10000, kategori: "botok",  foto: "./assets/img/telur-rajungan.jpg", habis: false, unggulan: false, deskripsi: "Botok telur asin, gurih asin dengan aroma daun." },
+    { id: 8, nama: "Pepes Telur Ranjungan",      harga: 12000, kategori: "botok",  foto: "./assets/img/telur-rajungan.jpg", habis: false, unggulan: false, deskripsi: "Pepes Telur Ranjungan, gurih asin dengan aroma daun." },
+    { id: 9, nama: "Telur Lele Goreng",      harga: 15000, kategori: "goreng",  foto: "./assets/img/telur-rajungan.jpg", habis: false, unggulan: false, deskripsi: "Telur Lele Goreng, gurih asin dengan aroma daun." },
+    { id: 10, nama: "Botok Telur Asin",      harga: 10000, kategori: "botok",  foto: "./assets/img/telur-rajungan.jpg", habis: false, unggulan: false, deskripsi: "Botok telur asin, gurih asin dengan aroma daun." },
 ];
 
 // Foto menu yang sudah punya versi ringan (AVIF/WebP + JPG cadangan) di assets/img/hd/.
