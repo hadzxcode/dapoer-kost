@@ -385,7 +385,16 @@ btnSalin.addEventListener("click", function () {
 
 
 // ---------- LOKASI ----------
-tanyaPosisi.href = buatTautan("Halo Dapoer Kost, hari ini mangkal di mana ya");
+
+const PESAN_TANYA_POSISI = [
+    "📍 *TANYA POSISI DAPOER KOST*",
+    "",
+    "Halo Dapoer Kost, mohon info lokasi mangkal dan jam buka hari ini.",
+    "",
+    "Terima kasih 🙏"
+].join("\n");
+
+tanyaPosisi.href = buatTautan(PESAN_TANYA_POSISI);
 
 
 // ---------- ANIMASI ----------
