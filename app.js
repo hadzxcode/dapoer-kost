@@ -385,7 +385,7 @@ btnSalin.addEventListener("click", function () {
 
 
 // ---------- LOKASI ----------
-
+// Baris bertitik dua dibiarkan kosong, pelanggan melengkapinya langsung di WhatsApp.
 const PESAN_TANYA_POSISI = [
     "📍 *TANYA POSISI DAPOER KOST*",
     "",
@@ -466,6 +466,28 @@ tautanNav.forEach(function (a) {
     const bagian = document.querySelector(a.getAttribute("href"));
     if (bagian) pengamatNav.observe(bagian);
 });
+
+
+// ---------- PARALAKS HERO ----------
+// Properti translate terpisah dari transform, jadi tidak bentrok dengan animasi masuk gambar dan cap.
+const paralaksGambar = document.querySelector(".hero-gambar img");
+const paralaksCap = document.querySelector(".cap");
+let paralaksMenunggu = false;
+
+function geserHero() {
+    paralaksMenunggu = false;
+    const y = window.scrollY;
+    paralaksGambar.style.translate = "0 " + Math.min(y * 0.2, 60) + "px"; // batas 60px = tinggi ruang cadangan gambar
+    paralaksCap.style.translate = "0 " + Math.min(y * 0.1, 40) + "px";
+}
+
+if (paralaksGambar && paralaksCap && !kurangiGerak) {
+    window.addEventListener("scroll", function () {
+        if (paralaksMenunggu) return;
+        paralaksMenunggu = true;
+        requestAnimationFrame(geserHero);
+    }, { passive: true });
+}
 
 
 // ---------- MULAI ----------

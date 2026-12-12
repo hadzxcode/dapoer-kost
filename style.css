@@ -104,7 +104,7 @@ section { scroll-margin-top: 80px; }
 /* hero */
 .hero { position: relative; overflow: hidden; background: var(--ink); color: #fff; }
 .hero-gambar { position: absolute; inset: 0 0 0 36%; overflow: hidden; background: radial-gradient(circle at 60% 55%, #6a4214, var(--ink) 70%); }
-.hero-gambar img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; animation: masuk-gambar 0.85s ease-out both; }
+.hero-gambar img { width: 100%; height: calc(100% + 120px); margin-top: -60px; will-change: translate; object-fit: cover; object-position: center 60%; animation: masuk-gambar 0.85s ease-out both; }
 .hero-gambar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--ink), transparent 45%), linear-gradient(to top, rgba(13, 10, 8, 0.65), transparent 35%); }
 .hero-isi { position: relative; padding: 44px 0 96px; }
 .skrip { margin: 0 0 6px; color: var(--orange); font: italic 600 1.15rem "Poppins", sans-serif; }
