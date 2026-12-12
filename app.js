@@ -19,8 +19,7 @@ const MENU = [
     { id: 2, nama: "Pepes Telur Demang",    harga: 10000, kategori: "pepes",  foto: "./assets/img/telur-demang.jpg",     habis: false, unggulan: false, deskripsi: "Pepes telur demang, bumbunya meresap sampai ke dalam." },
     { id: 3, nama: "Pepes Telur Kakap",     harga: 12000, kategori: "pepes",  foto: "./assets/img/telur-kakap.jpg",      habis: false, unggulan: false, deskripsi: "Pepes telur kakap, lembut dengan bumbu rempah yang pas." },
     { id: 4, nama: "Pepes Telur Manyung",   harga: 15000, kategori: "pepes",  foto: "img/pepes-manyung.jpg",    habis: false, unggulan: false, deskripsi: "Pepes telur manyung, porsi puas dengan rasa yang pekat." },
-    { id: 5, nama: "Pepes Telur Sembilang", harga: 13000, kategori: "pepes",  foto: "img/pepes-sembilang.jpg",  habis: false, unggulan: false, deskripsi: "Pepes telur sembilang, gurih legit untuk lauk nasi." },
-    { id: 6, nama: "Telur Lele Goreng",     harga: 12000, kategori: "goreng", foto: "img/lele-goreng.jpg",      habis: false, unggulan: false, deskripsi: "Telur lele digoreng, garing di luar dan gurih di dalam." },
+    { id: 6, nama: "Pepes Telur Lele",     harga: 15000, kategori: "goreng", foto: "img/lele-goreng.jpg",      habis: false, unggulan: false, deskripsi: "Telur lele digoreng, garing di luar dan gurih di dalam." },
     { id: 7, nama: "Blanak Ngendog Goreng", harga: 15000, kategori: "goreng", foto: "img/blanak-goreng.jpg",    habis: false, unggulan: false, deskripsi: "Blanak ngendog goreng, renyah dan cocok dengan sambal." },
     { id: 8, nama: "Pepes Telur Ranjungan",      harga: 10000, kategori: "botok",  foto: "./assets/img/telur-rajungan.jpg", habis: false, unggulan: false, deskripsi: "Botok telur asin, gurih asin dengan aroma daun." },
 ];
@@ -425,6 +424,39 @@ window.addEventListener("scroll", function () {
     navbar.classList.toggle("bergulir", window.scrollY > 10);
     tutupNavigasi();
 }, { passive: true });
+
+
+// ---------- HERO MENUNGGU FONT ----------
+// Animasi teks hero ditahan sampai Poppins siap, supaya teks tidak melompat saat font bertukar.
+function tandaiFontSiap() { document.documentElement.classList.add("font-siap"); }
+
+if (document.fonts && document.fonts.load) {
+    Promise.race([
+        document.fonts.load("italic 900 1em Poppins"),
+        new Promise(function (selesai) { setTimeout(selesai, 1500); }) // cadangan bila jaringan lambat
+    ]).then(tandaiFontSiap, tandaiFontSiap);
+} else {
+    tandaiFontSiap();
+}
+
+
+// ---------- NAVBAR AKTIF ----------
+// Section yang menyentuh garis tipis di tengah layar dianggap aktif.
+const tautanNav = links.querySelectorAll("a");
+
+const pengamatNav = new IntersectionObserver(function (daftarElemen) {
+    daftarElemen.forEach(function (d) {
+        if (!d.isIntersecting) return;
+        tautanNav.forEach(function (a) {
+            a.classList.toggle("kini", a.getAttribute("href") === "#" + d.target.id);
+        });
+    });
+}, { rootMargin: "-45% 0px -50% 0px" });
+
+tautanNav.forEach(function (a) {
+    const bagian = document.querySelector(a.getAttribute("href"));
+    if (bagian) pengamatNav.observe(bagian);
+});
 
 
 // ---------- MULAI ----------
